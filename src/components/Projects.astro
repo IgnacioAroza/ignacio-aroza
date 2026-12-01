@@ -14,8 +14,7 @@ const s = t[lang];
         <div class="shot">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           {c.img ? (
-            <button class="vp" type="button" data-full={c.img} data-alt={c.name} aria-label={`${s.zoom}: ${c.name}`}
-              style={`--w:${(1920 / c.crop[2]) * 100}%;--l:${(c.crop[0] / c.crop[2]) * 100}%;--t:${(c.crop[1] / c.crop[2]) * 100}%`}>
+            <button class="vp" type="button" data-full={c.img} data-alt={c.name} aria-label={`${s.zoom}: ${c.name}`}>
               <img src={c.img} alt="" loading="lazy" />
               <span class="more" aria-hidden="true">{s.zoom}</span>
             </button>
@@ -44,7 +43,6 @@ const s = t[lang];
 </section>
 
 <script>
-  // El recorte se hace con CSS (--w/--l/--t salen de `crop` en i18n.ts); el modal muestra el archivo original completo.
   const modal = document.getElementById('shot-modal') as HTMLDialogElement;
   const full = modal.querySelector('img')!;
   document.querySelectorAll<HTMLElement>('[data-full]').forEach((b) => b.addEventListener('click', () => {
@@ -64,7 +62,7 @@ const s = t[lang];
 .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 .vp { aspect-ratio: 2 / 1; position: relative; overflow: hidden; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; }
 button.vp { cursor: zoom-in; }
-.vp img { display: block; width: var(--w); max-width: none; height: auto; margin-left: calc(var(--l) * -1); margin-top: calc(var(--t) * -1); }
+.vp img { display: block; width: 100%; height: auto; }
 .more { position: absolute; right: 10px; bottom: 10px; font: 500 12px var(--f-body); color: var(--fg); background: color-mix(in srgb, var(--bg) 80%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 dialog { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; max-height: 94vh; overflow: visible; }
 dialog::backdrop { background: rgb(0 0 0 / .75); }
